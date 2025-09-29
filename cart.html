@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - World Wide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .globe-icon {
+            width: 40px;
+            height: 40px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-icon {
+            font-size: 1.8rem;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cart Section */
+        .cart-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 2rem;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .cart-items h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border: 2px solid #f7fafc;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.1);
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            background: #f7fafc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-desc {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #f7fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .qty-btn {
+            background: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .qty-value {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #fff5f5;
+            color: #e53e3e;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .item-price-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .item-original-price {
+            font-size: 1rem;
+            color: #718096;
+            text-decoration: line-through;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f7fafc;
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            border-top: 2px solid #667eea;
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .summary-label {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .discount-value {
+            color: #48bb78;
+        }
+
+        .promo-code {
+            margin: 1.5rem 0;
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .promo-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .promo-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .apply-btn {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Payment Options */
+        .payment-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f7fafc;
+        }
+
+        .payment-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+            cursor: pointer;
+        }
+
+        .payment-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .payment-details {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #2d3748;
+            margin-bottom: 0.2rem;
+        }
+
+        .payment-desc {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .payment-logos {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .card-logo {
+            width: 35px;
+            height: 25px;
+            background: #2d3748;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(72, 187, 120, 0.3);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(72, 187, 120, 0.4);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-cart h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .empty-cart p {
+            color: #718096;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .item-price-section {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Globe" class="globe-icon">
+                <span>World Wide</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <span class="icon">🔍</span>
+                <span class="icon">❤️</span>
+                <div class="cart-icon-wrapper">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-badge">3</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Shopping Cart</h1>
+        <p>Review your items and checkout</p>
+    </section>
+
+    <!-- Cart Container -->
+    <div class="cart-container">
+        <!-- Cart Items -->
+        <div class="cart-items">
+            <h2>Cart Items (3)</h2>
+
+            <!-- Item 1 -->
+            <div class="cart-item">
+                <div class="item-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5977/5977575.png" alt="Product">
+                </div>
+                <div class="item-details">
+                    <div class="item-name">Smart Phone Pro Max</div>
+                    <div class="item-desc">128GB Storage, 5G Enabled, Latest Model</div>
+                    <div class="item-controls">
+                        <div class="quantity-control">
+                            <button class="qty-btn">−</button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+                <div class="item-price-section">
+                    <div class="item-price">$999</div>
+                    <div class="item-original-price">$1,299</div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="cart-item">
+                <div class="item-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="Product">
+                </div>
+                <div class="item-details">
+                    <div class="item-name">Wireless Headphones Pro</div>
+                    <div class="item-desc">Noise Cancellation, 30h Battery Life</div>
+                    <div class="item-controls">
+                        <div class="quantity-control">
+                            <button class="qty-btn">−</button>
+                            <span class="qty-value">2</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+                <div class="item-price-section">
+                    <div class="item-price">$598</div>
+                    <div class="item-original-price">$399 each</div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="cart-item">
+                <div class="item-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4359/4359964.png" alt="Product">
+                </div>
+                <div class="item-details">
+                    <div class="item-name">Smart Watch Elite</div>
+                    <div class="item-desc">Health Tracking, GPS, Waterproof</div>
+                    <div class="item-controls">
+                        <div class="quantity-control">
+                            <button class="qty-btn">−</button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn">+</button>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+                <div class="item-price-section">
+                    <div class="item-price">$399</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span class="summary-label">Subtotal (4 items)</span>
+                <span class="summary-value">$1,996</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Shipping</span>
+                <span class="summary-value discount-value">FREE</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Tax</span>
+                <span class="summary-value">$159.68</span>
+            </div>
+
+            <div class="summary-row">
+                <span class="summary-label">Discount</span>
+                <span class="summary-value discount-value">-$200</span>
+            </div>
+
+            <div class="promo-code">
+                <div class="promo-input-group">
+                    <input type="text" class="promo-input" placeholder="Enter promo code">
+                    <button class="apply-btn">Apply</button>
+                </div>
+            </div>
+
+            <div class="summary-row total">
+                <span class="summary-label">Total</span>
+                <span class="summary-value">$1,955.68</span>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="payment-section">
+                <h3>Payment Method</h3>
+                <div class="payment-methods">
+                    <!-- Credit/Debit Card -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment" checked>
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Credit / Debit Card</div>
+                            <div class="payment-desc">Visa, Mastercard, Amex</div>
+                        </div>
+                        <div class="payment-logos">
+                            <div class="card-logo">VISA</div>
+                            <div class="card-logo">MC</div>
+                            <div class="card-logo">AMEX</div>
+                        </div>
+                    </label>
+
+                    <!-- PayPal -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-icon">🅿️</div>
+                        <div class="payment-details">
+                            <div class="payment-name">PayPal</div>
+                            <div class="payment-desc">Fast & secure payment</div>
+                        </div>
+                    </label>
+
+                    <!-- Google Pay -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-icon">🔵</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Google Pay</div>
+                            <div class="payment-desc">Quick checkout with Google</div>
+                        </div>
+                    </label>
+
+                    <!-- Apple Pay -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-icon">🍎</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Apple Pay</div>
+                            <div class="payment-desc">Pay with Apple devices</div>
+                        </div>
+                    </label>
+
+                    <!-- Bank Transfer -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-icon">🏦</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Bank Transfer</div>
+                            <div class="payment-desc">Direct bank payment</div>
+                        </div>
+                    </label>
+
+                    <!-- Cash on Delivery -->
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-icon">💵</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Cash on Delivery</div>
+                            <div class="payment-desc">Pay when you receive</div>
+                        </div>
+                    </label>
+                </div>
+
+                <button class="checkout-btn">Proceed to Checkout</button>
+                <div class="secure-badge">
+                    🔒 Secure SSL Encrypted Payment
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

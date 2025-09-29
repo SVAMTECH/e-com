@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - World Wide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .globe-icon {
+            width: 40px;
+            height: 40px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-size: 1.8rem;
+        }
+
+        .icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .icon-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Wishlist Container */
+        .wishlist-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .wishlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .wishlist-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .wishlist-count span {
+            color: #f5576c;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+            transform: translateY(-2px);
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Wishlist Grid */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .wishlist-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .remove-from-wishlist {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-from-wishlist:hover {
+            background: #fff5f5;
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .product-badge.sale {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .product-badge.new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .wishlist-image {
+            width: 100%;
+            height: 280px;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wishlist-image img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .wishlist-card:hover .wishlist-image img {
+            transform: scale(1.1);
+        }
+
+        .stock-status {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .in-stock {
+            color: #48bb78;
+        }
+
+        .low-stock {
+            color: #ed8936;
+        }
+
+        .out-stock {
+            color: #e53e3e;
+        }
+
+        .wishlist-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ecc94b;
+        }
+
+        .rating-count {
+            color: #718096;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f5576c;
+        }
+
+        .original-price {
+            font-size: 1.1rem;
+            color: #718096;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #fff5f5;
+            color: #e53e3e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .wishlist-actions-btns {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .view-details-btn {
+            padding: 0.9rem 1.2rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .view-details-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .date-added {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Empty Wishlist */
+        .empty-wishlist {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-icon {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(0.9); }
+            20%, 40% { transform: scale(1.1); }
+        }
+
+        .empty-wishlist h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .empty-wishlist p {
+            color: #718096;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(245, 87, 108, 0.3);
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Share Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-modal {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .share-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .share-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .share-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+            transform: translateY(-5px);
+        }
+
+        .share-icon {
+            font-size: 2rem;
+        }
+
+        .share-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .close-modal {
+            width: 100%;
+            padding: 1rem;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #cbd5e0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .wishlist-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .wishlist-actions {
+                width: 100%;
+            }
+
+            .action-btn {
+                flex: 1;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .share-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wishlist-actions-btns {
+                flex-direction: column;
+            }
+
+            .view-details-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Globe" class="globe-icon">
+                <span>World Wide</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <span class="icon-wrapper">🔍</span>
+                <div class="icon-wrapper">
+                    <span>❤️</span>
+                    <span class="icon-badge">6</span>
+                </div>
+                <div class="icon-wrapper">
+                    <span>🛒</span>
+                    <span class="icon-badge">3</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>❤️ My Wishlist</h1>
+        <p>Save your favorite items for later</p>
+    </section>
+
+    <!-- Wishlist Container -->
+    <div class="wishlist-container">
+        <!-- Wishlist Header -->
+        <div class="wishlist-header">
+            <div class="wishlist-count">
+                <span>6</span> Items in your wishlist
+            </div>
+            <div class="wishlist-actions">
+                <button class="action-btn" onclick="clearAll()">🗑️ Clear All</button>
+                <button class="action-btn share-btn" onclick="openShareModal()">📤 Share Wishlist</button>
+            </div>
+        </div>
+
+        <!-- Wishlist Grid -->
+        <div class="wishlist-grid">
+            <!-- Item 1 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="product-badge sale">-30% OFF</div>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5977/5977575.png" alt="Product">
+                    <span class="stock-status in-stock">● In Stock</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Smart Phone Pro Max Ultra</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(524 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$999</span>
+                        <span class="original-price">$1,429</span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 15, 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="product-badge new">NEW</div>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659909.png" alt="Product">
+                    <span class="stock-status in-stock">● In Stock</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Ultra Slim Laptop Pro</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐</span>
+                        <span class="rating-count">(312 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$1,299</span>
+                        <span class="original-price">$1,799</span>
+                        <span class="discount-badge">28% OFF</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 20, 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="Product">
+                    <span class="stock-status low-stock">● Only 3 left</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Wireless Headphones Pro</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(892 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$299</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 22, 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="product-badge sale">-25% OFF</div>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4359/4359964.png" alt="Product">
+                    <span class="stock-status in-stock">● In Stock</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Smart Watch Elite Series</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐</span>
+                        <span class="rating-count">(643 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$299</span>
+                        <span class="original-price">$399</span>
+                        <span class="discount-badge">25% OFF</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn">🛒 Add to Cart</button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 25, 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2331/2331966.png" alt="Product">
+                    <span class="stock-status out-stock">● Out of Stock</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Digital Camera 4K Pro</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-count">(287 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$749</span>
+                        <span class="original-price">$999</span>
+                        <span class="discount-badge">25% OFF</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn" style="background: #cbd5e0; cursor: not-allowed;" disabled>Out of Stock</button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 26, 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="wishlist-card">
+                <button class="remove-from-wishlist" title="Remove from wishlist">✕</button>
+                <div class="product-badge">HOT</div>
+                <div class="wishlist-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659885.png" alt="Product">
+                    <span class="stock-status in-stock">● In Stock</span>
+                </div>
+                <div class="wishlist-info">
+                    <h3 class="product-name">Premium Tablet 12 inch</h3>
+                    <div class="product-rating">
+                        <span class="stars">⭐⭐⭐⭐</span>
+                        <span class="rating-count">(456 reviews)</span>
+                    </div>
+                    <div class="price-section">
+                        <span class="current-price">$599</span>
+                    </div>
+                    <div class="wishlist-actions-btns">
+                        <button class="add-to-cart-btn"><a href="cart.html">🛒 Add to Cart</a></button>
+                        <button class="view-details-btn">👁️</button>
+                    </div>
+                    <div class="date-added">
+                        📅 Added on Sep 28, 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="share-modal">
+            <h3>Share Your Wishlist</h3>
+            <div class="share-options">
+                <div class="share-option">
+                    <span class="share-icon">📧</span>
+                    <span class="share-name">Email</span>
+                </div>
+                <div class="share-option">
+                    <span class="share-icon">📱</span>
+                    <span class="share-name">SMS</span>
+                </div>
+                <div class="share-option">
+                    <span class="share-icon">📘</span>
+                    <span class="share-name">Facebook</span>
+                </div>
+                <div class="share-option">
+                    <span class="share-icon">🐦</span>
+                    <span class="share-name">Twitter</span>
+                </div>
+                <div class="share-option">
+                    <span class="share-icon">💼</span>
+                    <span class="share-name">LinkedIn</span>
+                </div>
+                <div class="share-option">
+                    <span class="share-icon">🔗</span>
+                    <span class="share-name">Copy Link</span>
+                </div>
+            </div>
+            <button class="close-modal" onclick="closeShareModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openShareModal() {
+            document.getElementById('shareModal').style.display = 'flex';
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+
+        function clearAll() {
+            if (confirm('Are you sure you want to clear

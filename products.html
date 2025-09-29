@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - World Wide</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Globe" class="globe-icon">
+                <span>World Wide</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="login-dropdown">
+                    <button class="login-btn">Login ▼</button>
+                    <div class="dropdown-content">
+                        <a href="user-login.html">👤 User Login</a>
+                        <a href="seller-login.html">🏪 Seller Login</a>
+                    </div>
+                </div>
+                <div class="nav-icons">
+                    <a href="#" class="icon">🔍</a>
+                    <a href="#" class="icon">❤️</a>
+                    <a href="#" class="icon">🛒</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>All Products</h1>
+        <p>Browse our extensive collection</p>
+    </section>
+
+    <section class="products-page">
+        <aside class="filters-sidebar">
+            <h2>Filters</h2>
+            
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <div class="price-inputs">
+                    <input type="number" placeholder="Min" class="price-input">
+                    <span>-</span>
+                    <input type="number" placeholder="Max" class="price-input">
+                </div>
+                <div class="price-checkboxes">
+                    <label><input type="checkbox"> Under $50</label>
+                    <label><input type="checkbox"> $50 - $100</label>
+                    <label><input type="checkbox"> $100 - $500</label>
+                    <label><input type="checkbox"> $500 - $1000</label>
+                    <label><input type="checkbox"> Over $1000</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Brands</h3>
+                <div class="filter-search">
+                    <input type="text" placeholder="Search brands...">
+                </div>
+                <div class="filter-options">
+                    <label><input type="checkbox"> Apple</label>
+                    <label><input type="checkbox"> Samsung</label>
+                    <label><input type="checkbox"> Sony</label>
+                    <label><input type="checkbox"> Nike</label>
+                    <label><input type="checkbox"> Adidas</label>
+                    <label><input type="checkbox"> Canon</label>
+                    <label><input type="checkbox"> Dell</label>
+                    <label><input type="checkbox"> HP</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Rating</h3>
+                <div class="filter-options">
+                    <label><input type="checkbox"> ⭐⭐⭐⭐⭐ & Up</label>
+                    <label><input type="checkbox"> ⭐⭐⭐⭐ & Up</label>
+                    <label><input type="checkbox"> ⭐⭐⭐ & Up</label>
+                    <label><input type="checkbox"> ⭐⭐ & Up</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Availability</h3>
+                <div class="filter-options">
+                    <label><input type="checkbox"> In Stock</label>
+                    <label><input type="checkbox"> Out of Stock</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Discount</h3>
+                <div class="filter-options">
+                    <label><input type="checkbox"> 50% or more</label>
+                    <label><input type="checkbox"> 40% or more</label>
+                    <label><input type="checkbox"> 30% or more</label>
+                    <label><input type="checkbox"> 20% or more</label>
+                    <label><input type="checkbox"> 10% or more</label>
+                </div>
+            </div>
+
+            <button class="apply-filters-btn">Apply Filters</button>
+            <button class="clear-filters-btn">Clear All</button>
+        </aside>
+
+        <div class="products-content">
+            <div class="products-toolbar">
+                <div class="results-count">Showing 1-12 of 1,250 products</div>
+                <div class="sort-options">
+                    <label>Sort by:</label>
+                    <select>
+                        <option>Best Match</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest First</option>
+                        <option>Customer Rating</option>
+                        <option>Best Sellers</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/5977/5977575.png" alt="Smartphone">
+                    </div>
+                    <div class="product-info">
+                        <h3>Smart Phone Pro Max</h3>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (524)</div>
+                        <div class="product-price">
+                            <span class="current-price">$999</span>
+                            <span class="original-price">$1,299</span>
+                        </div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge sale">-40%</div>
+                    <div class="product-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png" alt="Drone">
+                    </div>
+                    <div class="product-info">
+                        <h3>4K HD Drone Camera</h3>
+                        <div class="product-rating">⭐⭐⭐⭐ (234)</div>
+                        <div class="product-price">
+                            <span class="current-price">$599</span>
+                            <span class="original-price">$999</span>
+                        </div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3659/3659891.png" alt="Keyboard">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mechanical Keyboard RGB</h3>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (567)</div>
+                        <div class="product-price">
+                            <span class="current-price">$149</span>
+                        </div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3659/3659900.png" alt="Monitor">
+                    </div>
+                    <div class="product-info">
+                        <h3>4K Ultra HD Monitor</h3>
+                        <div class="product-rating">⭐⭐⭐⭐ (423)</div>
+                        <div class="product-price">
+                            <span class="current-price">$449</span>
+                        </div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/863/863684.png" alt="Printer">
+                    </div>
+                    <div class="product-info">
+                        <h3>Wireless Printer Pro</h3>
+                        <div class="product-rating">⭐⭐⭐⭐ (198)</div>
+                        <div class="product-price">
+                            <span class="current-price">$249</span>
+                        </div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn">❮ Previous</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn">Next ❯</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About World Wide</h3>
+                <p>Your trusted global marketplace for quality products from around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 World Wide. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

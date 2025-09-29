@@ -1,0 +1,203 @@
+<!-- FILE: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Wide - Home</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Globe" class="globe-icon">
+                <span>World Wide</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="login-dropdown">
+                    <button class="login-btn">Login ▼</button>
+                    <div class="dropdown-content">
+                        <a href="user-login.html">👤 User Login</a>
+                        <a href="seller-login.html">🏪 Seller Login</a>
+                    </div>
+                </div>
+                <div class="nav-icons">
+                    <a href="#" class="icon">🔍</a>
+                    <a href="like.html" class="icon">❤️</a>
+                    <a href="cart.html" class="icon">🛒</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Shop Around The World</h1>
+            <p class="hero-subtitle">Discover millions of products from trusted sellers worldwide</p>
+            <a href="categories.html" class="cta-btn">Start Shopping</a>
+        </div>
+        <div class="hero-features">
+            <div class="hero-feature">
+                <span class="feature-icon">🚚</span>
+                <span>Free Shipping</span>
+            </div>
+            <div class="hero-feature">
+                <span class="feature-icon">💳</span>
+                <span>Secure Payment</span>
+            </div>
+            <div class="hero-feature">
+                <span class="feature-icon">↩️</span>
+                <span>Easy Returns</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid">
+            <a href="products.html?category=electronics" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="Electronics">
+                </div>
+                <h3>Electronics</h3>
+                <p>Latest gadgets & tech</p>
+            </a>
+
+            <a href="fashion.html" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050168.png" alt="Fashion">
+                </div>
+                <h3>Fashion</h3>
+                <p>Trendy clothing & accessories</p>
+            </a>
+
+            <a href="products.html?category=home" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050155.png" alt="Home & Living">
+                </div>
+                <h3>Home & Living</h3>
+                <p>Beautiful home decor</p>
+            </a>
+
+            <a href="products.html?category=sports" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050123.png" alt="Sports">
+                </div>
+                <h3>Sports & Fitness</h3>
+                <p>Stay active & healthy</p>
+            </a>
+
+            <a href="products.html?category=books" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3330/3330290.png" alt="Books">
+                </div>
+                <h3>Books</h3>
+                <p>Knowledge & entertainment</p>
+            </a>
+
+            <a href="products.html?category=beauty" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050109.png" alt="Beauty">
+                </div>
+                <h3>Beauty & Health</h3>
+                <p>Look & feel amazing</p>
+            </a>
+
+            <a href="products.html?category=toys" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2553/2553704.png" alt="Toys">
+                </div>
+                <h3>Toys & Games</h3>
+                <p>Fun for all ages</p>
+            </a>
+
+            <a href="products.html?category=automotive" class="category-card">
+                <div class="category-img" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3050/3050181.png" alt="Automotive">
+                </div>
+                <h3>Automotive</h3>
+                <p>Car parts & accessories</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose World Wide?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Marketplace</h3>
+                <p>Access products from sellers worldwide with ease</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Shopping</h3>
+                <p>SSL encryption and buyer protection guarantee</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Competitive pricing and regular discount offers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Delivery</h3>
+                <p>Quick shipping options to your doorstep</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About World Wide</h3>
+                <p>Your trusted global marketplace for quality products from around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 World Wide. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
